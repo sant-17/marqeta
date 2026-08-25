@@ -44,7 +44,8 @@ public class LedgerAPIAdapter implements LedgerPort {
             LedgerResponse response = ledgerClient.processReservation(ledgerRequest).getBody();
 
             if (Objects.isNull(response) || Objects.isNull(response.getReservationId())) {
-                throw new LedgerAPIException("Invalid Ledger response: null object or reservationId");
+                throw new LedgerAPIException(
+                        "Invalid Ledger response: null object or reservationId");
             }
 
             return response.getReservationId();
