@@ -10,24 +10,42 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
-  build:
-
+  linter:
+    name: Run Linter Validations
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up JDK 17
-      uses: actions/setup-java@v4
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        cache: maven
-    - name: Run Linter Validations
-      run: mvn -B com.diffplug.spotless:spotless-maven-plugin:check --file DigitalBank/core/pom.xml
-    - name: Build with Maven
-      run: mvn -B package -DskipTests --file DigitalBank/core/pom.xml
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run Spotless
+        run: mvn -B com.diffplug.spotless:spotless-maven-plugin:check --file DigitalBank/core/pom.xml
+
+  build:
+    name: Build with Maven
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build
+        run: mvn -B package -DskipTests --file DigitalBank/core/pom.xml
