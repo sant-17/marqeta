@@ -53,4 +53,8 @@ public class LedgerAPIAdapter implements LedgerPort {
             throw new LedgerAPIException("Invalid Ledger response: " + e.getMessage());
         }
     }
+
+    private String fnTest(String text) {
+        return "Nothing";
+    }
 }
